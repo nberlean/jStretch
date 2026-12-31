@@ -1,0 +1,17 @@
+# add_subdirectory(third_party/jStretch-2.0.0/cmake)  or  FetchContent_Declare(jstretch URL ... SOURCE_SUBDIR cmake), then FetchContent_MakeAvailable(jstretch)
+# ->  target_link_libraries(app PRIVATE jstretch::jstretch), on macOS also jstretch::static. Nothing is compiled here.
+cmake_minimum_required(VERSION 3.16)
+set(CMAKE_FIND_PACKAGE_NAME jstretch)
+include("${CMAKE_CURRENT_LIST_DIR}/jstretch-config.cmake")
+if(jstretch_NOT_FOUND_MESSAGE)
+  message(FATAL_ERROR "${jstretch_NOT_FOUND_MESSAGE}")
+endif()
+foreach(_target jstretch static)                           # known in the whole project, not only here
+  if(TARGET jstretch::${_target})
+    set_target_properties(jstretch::${_target} PROPERTIES IMPORTED_GLOBAL TRUE)
+  endif()
+endforeach()
+get_directory_property(_parent PARENT_DIRECTORY)
+if(_parent)
+  set(jstretch_LIBRARY_FILE "${jstretch_LIBRARY_FILE}" PARENT_SCOPE)
+endif()
