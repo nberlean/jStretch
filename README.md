@@ -1,3 +1,5 @@
+<img src=".github/icon.png" width="112" alt="">
+
 # jStretch 2.0.0
 
 A library that changes the **length** and the **pitch** of recorded sound, one without the other. For programs that play, edit or export audio.
